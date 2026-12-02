@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Companion robot — real CSS 3D (preserve-3d layers with parallax depth).
+   Structure:  .bot (position, moved by JS)
+                 .bot-float   (idle bob + emotion body animation)
+                   .bot-3d    (cursor-driven head rotation)
+                     .ly      (depth layers: back / shell / visor / face / gloss)
+   ========================================================================== */
+.bot{--glow:#6fe3ff;position:fixed;left:0;top:0;width:200px;height:220px;z-index:35;padding:0;border:0;background:none;cursor:pointer;transform-origin:0 0;perspective:900px;-webkit-tap-highlight-color:transparent;will-change:transform;touch-action:manipulation}
+.bot:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:40px}
+.bot[hidden]{display:none!important}
+.bot-shadow{position:absolute;left:50%;bottom:-6px;width:110px;height:16px;margin-left:-55px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(3px);animation:shadow 4.6s ease-in-out infinite}
+.bot-float{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 4.6s ease-in-out infinite;transform:rotate(var(--lean,0deg))}
+.bot-3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .12s linear}
+.ly{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ly.back{transform:translateZ(-34px)}.ly.shell{transform:translateZ(0)}.ly.visor{transform:translateZ(16px)}.ly.face{transform:translateZ(30px)}.ly.gloss{transform:translateZ(40px)}.ly.hands{transform:translateZ(22px)}
+.halo{fill:var(--glow);opacity:.38;filter:blur(22px);transition:fill .6s}
+.shell-shadow{fill:rgba(20,22,50,.5);filter:blur(5px)}
+.bulb{fill:var(--glow);filter:drop-shadow(0 0 8px var(--glow));transition:fill .6s}
+.anten{transform-origin:100px 42px;animation:anten 5s ease-in-out infinite}
+.bot.wig .anten{animation:wig .7s ease-in-out}
+.glowfill{fill:var(--glow);transition:fill .5s}
+.glowstroke{fill:none;stroke:var(--glow);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.mp{opacity:0;transition:opacity .22s}.mp.on{opacity:1}
+.eye .ball{fill:var(--glow);filter:drop-shadow(0 0 7px var(--glow));transition:fill .5s}
+.eye .sh{fill:#fff;opacity:.9}
+.eye .lid{fill:#0a0d1a;transition:transform .45s cubic-bezier(.34,1.4,.64,1)}
+.eye .bl{fill:#0a0d1a;transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .07s linear}
+.bot.blink .eye .bl{transform:scaleY(1)}
+.eye-s{transition:transform .4s cubic-bezier(.34,1.4,.64,1)}
+.eyes{transition:transform .08s linear}
+.cheek{fill:var(--glow);opacity:0;filter:blur(3px);transition:opacity .4s}
+.bot[data-e=happy] .cheek,.bot[data-e=excited] .cheek,.bot[data-e=welcoming] .cheek,.bot[data-e=celebrating] .cheek{opacity:.5}
+.hand{fill:#f4f5ff;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-box:fill-box;transform-origin:50% 50%}
+.hand.l{animation:hl 4.6s ease-in-out infinite}.hand.r{animation:hr 4.6s ease-in-out infinite}
+.fx{position:absolute;left:138px;top:14px;width:70px;height:60px;pointer-events:none;transform:translateZ(46px);color:var(--glow);font:700 22px/1 var(--sans);transition:color .5s}
+.fx span{position:absolute;opacity:0}
+.bot[data-fx=zzz] .fx .z{opacity:1;animation:zz 2.6s ease-in-out infinite}
+.bot[data-fx=zzz] .fx .z2{animation-delay:.9s}
+.bot[data-fx=qm] .fx .q{opacity:1;animation:pop2 .5s var(--spring),wob 2s ease-in-out infinite .5s}
+.bot[data-fx=bang] .fx .b{opacity:1;animation:pop2 .45s var(--spring)}
+.bot[data-fx=dots] .fx .d{opacity:1;animation:dd 1.2s ease-in-out infinite}
+.bot[data-fx=dots] .fx .d2{animation-delay:.2s}.bot[data-fx=dots] .fx .d3{animation-delay:.4s}
+.bot[data-fx=spark] .fx .s,.bot[data-fx=confetti] .fx .s{opacity:1;animation:tw 1s ease-in-out infinite}
+.bot[data-fx=spark] .fx .s2,.bot[data-fx=confetti] .fx .s2{animation-delay:.5s}
+.bot[data-fx=drop] .fx .dr{opacity:1;animation:drip 1.8s ease-in infinite}
+
+/* Emotion body motion (applies to .bot-float, replaces idle bob) */
+.bot[data-mo=bounce] .bot-float{animation:bounce .62s var(--ease) infinite}
+.bot[data-mo=hop] .bot-float{animation:hop .9s var(--ease) 2}
+.bot[data-mo=sway] .bot-float{animation:sway 2.4s ease-in-out infinite}
+.bot[data-mo=shake] .bot-float{animation:shake .9s ease-in-out 2}
+.bot[data-mo=recoil] .bot-float{animation:recoil .6s var(--spring) 1}
+.bot[data-mo=droop] .bot-float{animation:droop 5s ease-in-out infinite}
+.bot[data-mo=wave] .bot-float{animation:bob 4.6s ease-in-out infinite}
+.bot[data-mo=wave] .hand.r{animation:wave .7s ease-in-out 3}
+.bot[data-mo=bounce] .hand{animation:cheer .62s ease-in-out infinite}
+.bot[data-e=sleepy] .anten{animation:none;transform:rotate(18deg)}
+
+/* Speech bubble (not scaled with the robot, so text stays readable) */
+.bot-bubble{position:fixed;left:0;top:0;z-index:36;max-width:min(240px,calc(100vw - 24px));padding:12px 16px;border-radius:20px;font-size:14px;line-height:1.4;font-weight:550;color:var(--tx);pointer-events:none;opacity:0;transform:translateY(8px) scale(.9);transform-origin:50% 100%;transition:opacity .3s,transform .5s var(--spring);
+  background:linear-gradient(150deg,rgba(40,46,80,.78),rgba(18,20,38,.82));border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px -16px rgba(0,0,0,.7)}
+.bot-bubble.on{opacity:1;transform:none}
+.bot-bubble[hidden]{display:none}
+
+.cf{position:fixed;z-index:60;left:0;top:0;width:8px;height:12px;border-radius:2px;pointer-events:none}
+
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--lean,0deg))}50%{transform:translateY(-8px) rotate(var(--lean,0deg))}}
+@keyframes shadow{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(.82);opacity:.5}}
+@keyframes anten{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-16deg)}45%{transform:rotate(14deg)}70%{transform:rotate(-8deg)}}
+@keyframes hl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hr{0%,100%{transform:translateY(-3px)}50%{transform:translateY(1px)}}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1.02,.97)}45%{transform:translateY(-22px) scale(.98,1.03)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-3deg)}50%{transform:translateX(7px) rotate(3deg)}80%{transform:translateX(-4px)}}
+@keyframes recoil{0%{transform:scale(1)}30%{transform:scale(1.14) translateY(-12px)}100%{transform:scale(1)}}
+@keyframes droop{0%,100%{transform:translateY(6px) rotate(0)}50%{transform:translateY(10px) rotate(2deg)}}
+@keyframes wave{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(8px,-34px) rotate(24deg)}}
+@keyframes cheer{0%,100%{transform:translateY(0)}45%{transform:translateY(-26px)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,22px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(18px,-16px) scale(1.2)}}
+@keyframes pop2{from{transform:scale(0) rotate(-20deg)}}
+@keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+@keyframes dd{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(30deg)}}
+@keyframes drip{0%{opacity:0;transform:translateY(-4px)}20%{opacity:1}100%{opacity:0;transform:translateY(30px)}}
+
+@media(prefers-reduced-motion:reduce){
+  .bot-float,.bot-shadow,.anten,.hand,.fx span{animation:none!important}
+  .bot-3d{transition:none}
+}
