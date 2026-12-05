@@ -14,7 +14,7 @@ export const projects = [
     status: "Active",
     description: "An AI platform for conversational help, document analysis and automated workflows. Built to be a useful tool, not a distraction.",
     image: "/projects/europa-ai.png",
-    link: live("europa-ai"),
+    link: live("https://ai.europacrest.workers.dev/"),
   },
   {
     slug: "europa-live",
