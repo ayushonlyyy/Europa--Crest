@@ -1,0 +1,40 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Logo ko app icon / splash banao
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          cp public/icon-512.png android/app/src/main/res/drawable-nodpi/icon_src.png || cp public/apple-touch-icon.png android/app/src/main/res/drawable-nodpi/icon_src.png
+
+      - name: APK build
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: APK rename
+        run: cp android/app/build/outputs/apk/release/app-release.apk Europa-Crest.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Europa-Crest-APK
+          path: Europa-Crest.apk
