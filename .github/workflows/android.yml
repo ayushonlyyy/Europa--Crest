@@ -24,8 +24,17 @@ jobs:
 
       - name: Logo ko app icon / splash banao
         run: |
-          mkdir -p android/app/src/main/res/drawable-nodpi
-          cp public/icon-512.png android/app/src/main/res/drawable-nodpi/icon_src.png || cp public/apple-touch-icon.png android/app/src/main/res/drawable-nodpi/icon_src.png
+          R=android/app/src/main/res
+          mkdir -p $R/drawable-nodpi
+          cp public/icon-512.png $R/drawable-nodpi/icon_src.png || cp public/apple-touch-icon.png $R/drawable-nodpi/icon_src.png
+          SRC=public/apple-touch-icon.png
+          [ -f "$SRC" ] || SRC=public/icon-512.png
+          rm -f $R/mipmap-anydpi-v26/ic_launcher.xml
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p $R/mipmap-$d
+            cp "$SRC" $R/mipmap-$d/ic_launcher.png
+          done
+          ls -la $R/mipmap-xxxhdpi $R/drawable-nodpi
 
       - name: APK build
         working-directory: android
