@@ -6,7 +6,7 @@ Cloudflare Worker serving the company site (server-rendered routes) and two form
 - `index.js` – routes (`/`, `/about`, `/projects`, `/projects/<slug>`, `/status`, `/apply`, `/feedback`), page markup, `/api/apply`, `/api/feedback` (Telegram), `/api/status` (60s cached HEAD checks). API behaviour is unchanged.
 - `public/app.css` – design system (glass surfaces, tokens, springs, responsive, robot styles)
 - `public/app.js` – nav indicator, ⌘K palette, status + latency charts, form progress/validation/drafts, reveals, tilt
-- `public/robot.js` – Marie, the companion cat: a canvas-drawn chibi cat (ears, tail, bow, bell, whiskers), spring physics, 13 expressions, blinking, eye tracking, ear/tail animation, event-driven dialogue
+- `public/robot.js` – Marie, the companion cat: a canvas-drawn stylised cat (ears, tail, bow, bell, whiskers), spring physics, 21 expressions, blinking, eye tracking, ear/tail animation, event-driven dialogue
 - `projects.js` – project list. **Set `SUBDOMAIN` at the top**, otherwise "Not live yet" / "Status unknown" is shown. Add a project by copying a block (unique `slug`)
 - `public/brand/europa-crest-logo.jpg` – logo, byte-identical to `public/europa-crest-logo.jpg`, never edited (rendered through a CSS luminance mask)
 - `public/fonts/` – optional `Geist.woff2` / `GeistMono.woff2`; system font stack is used until added
