@@ -77,7 +77,7 @@ async function status(ctx, url) {
 }
 
 /* ================= Presentation ================= */
-const V = '11';  // bump to bust cache of /app.css, /app.js, /robot.js
+const V = '12';  // bump to bust cache of /app.css, /app.js, /robot.js
 const I = {
   home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/>',
   about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
